@@ -10,7 +10,7 @@ autoregressive SMILES decoder.
 
 
 ![Model overview](figures/RxnPred-overview.png)
-*Figure 1. `[caption]`*
+*Figure 1. `RxnPred architecture`*
 
 ---
 
@@ -72,7 +72,12 @@ python infer.py --model_path <model-path> --input_path <input-csv-path> --output
 
 ```
 
-To do evaluation, the input csv file should have a column with the ground truth SMILES.
+- To do evaluation, the input csv file should have a column with the ground truth SMILES.
+
+```bash
+python infer.py --model_path <model-path> --input_path <input-csv-path> --output_path <output-csv-path> --dataset_name <dataset-name> --model_name <model-name> --evals
+```
+
 
 ---
 
