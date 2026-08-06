@@ -327,18 +327,7 @@ def train(
     train_df = train_df[train_df[entry_col].isin(available_struct_ids)].reset_index(drop=True)
     val_df = val_df[val_df[entry_col].isin(available_struct_ids)].reset_index(drop=True)
     print(f"After filtering for available structure embeddings: {len(train_df)} train samples, {len(val_df)} val samples")
-    # if use_struct:
-    #         print("Checking seq/struct embedding alignment...")
-    #         bad_ids = find_misaligned_ids(
-    #             [train_df, val_df],
-    #             protein_embeddings_path,
-    #             struct_embeddings_path,
-    #             entry_col=entry_col,
-    #             esm_layer=TRAIN_CONFIG.get("esm_layer", 12),
-    #         )
-    #         train_df = train_df[~train_df[entry_col].isin(bad_ids)].reset_index(drop=True)
-    #         val_df   = val_df[~val_df[entry_col].isin(bad_ids)].reset_index(drop=True)
-    #         print(f"After alignment filter: {len(train_df)} train, {len(val_df)} val samples")
+
 
     if combine_train_val:
         print("Combining train and val datasets for training..")

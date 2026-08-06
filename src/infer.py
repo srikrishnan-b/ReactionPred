@@ -5,11 +5,10 @@ import torch
 import pandas as pd
 from torch.utils.data import Dataset, DataLoader
 from collections import OrderedDict
-from pathlib import Path
-from ReactionPred.src.model import RxnPred
+from model import RxnPred
 import json, re
 import numpy as np
-from data_struct import set_seed, seed_worker
+from data import set_seed
 from config import TRAIN_CONFIG, DATA_CONFIG, SPECIAL_TOKENS
 import argparse
 from tqdm import tqdm
@@ -786,12 +785,12 @@ if __name__ == "__main__":
     parser.add_argument("--ec_vocab_path", default=DATA_CONFIG.get("ec_vocab_path"))
     # Optional arguments
     parser.add_argument(
-        "--embeddings_path", type=str, help="Path to pre-computed protein embeddings"
+        "--embeddings_path", type=str, help="Path to pre-computed protein embeddings", default = "../embeddings/esm"
     )
     parser.add_argument(
         "--struct_embeddings_path",
         type=str,
-        help="Path to pre-computed protein structure embeddings",
+        help="Path to pre-computed protein structure embeddings",default="../embeddings/esmif"
     )
     parser.add_argument(
         "--init_embeds",
@@ -842,7 +841,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--smiles_col",
         type=str,
-        default=None,
+        default='rxnsmiles_ordered',
         help="Column name for reaction SMILES in input CSV",
     )
     parser.add_argument(
@@ -863,7 +862,7 @@ if __name__ == "__main__":
     parser.add_argument("--vocab_size", type=int, default=DATA_CONFIG["vocab_size"])
 
     parser.add_argument(
-        "--figure_dir", type=str, default="./figures/", help="Directory to save figures"
+        "--figure_dir", type=str, default="../figures/", help="Directory to save figures"
     )
 
     parser.add_argument("--evals", action="store_true", help="Run evaluation")
@@ -873,7 +872,6 @@ if __name__ == "__main__":
         help="Filter decoder tokens by predicted EC",
     )
     parser.add_argument("--gpu_id", type=int, default=0, help="GPU ID to use for inference")
-    parser.add_argument("--use_struct", action="store_true", help="Use protein structure embeddings for inference")
-
+    parser.add_argument("--use_struct", action=argparse.BooleanOptionalAction, default=True, help="Whether to use structural embeddings in the model, --no-use_struct to disable.")
     args = parser.parse_args()
     main(args)
