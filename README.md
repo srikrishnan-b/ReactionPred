@@ -44,7 +44,7 @@ python esm/scripts/extract.py esm2_t12_35M_UR50D <fasta-file-path> embeddings/es
 ```
 
 ```bash
-mkdir embeddings/esmi
+mkdir embeddings/esmif
 python src/esmif_embeddings.py --csv <csv-file-path> --pdb_dir <pdb-dir> --out_dir <embeddings/esmif>
 
 ```
@@ -72,6 +72,7 @@ python infer.py --model_path <model-path> --input_path <input-csv-path> --output
 
 ```
 
-To do evaluation, the input csv file should have a column with the ground truth SMILES. 
+To do evaluation, the input csv file should have a column with the ground truth SMILES.
+
 ---
 
